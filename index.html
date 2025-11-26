@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faizyab Al Quran Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+    --primary-color: #006400;
+    --primary-light: #008000;
+    --accent-color: #FFD700;
+    --accent-hover: #E5C100;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-color: #e0e0e0;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --font-main: 'Poppins', sans-serif;
+}
+
+[data-theme="dark"] {
+    --primary-color: #004d00;
+    --primary-light: #006400;
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-color: #f0f0f0;
+    --text-light: #cccccc;
+    --border-color: #444444;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border-top: 5px solid var(--accent-color);
+    transition: transform 0.3s ease;
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-logo {
+    max-width: 150px;
+    height: auto;
+}
+
+.app-title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+}
+
+.app-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.required {
+    color: var(--error-color);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-success {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+/* Quiz Styles */
+.quiz-header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.timer-container {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--error-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-end;
+}
+
+.progress-container {
+    width: 100%;
+}
+
+.progress-label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-align: left;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.question-container {
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-item:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    border-color: var(--accent-color);
+}
+
+.option-item.selected {
+    background-color: rgba(0, 100, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.option-radio {
+    margin-left: 15px;
+    transform: scale(1.2);
+}
+
+.quiz-controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Results Styles */
+.result-title {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.score-card {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 8px solid var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.score-details {
+    font-size: 1.2rem;
+}
+
+.user-details-summary {
+    background-color: rgba(0, 0, 0, 0.03);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-right: 4px solid var(--primary-color);
+}
+
+.user-details-summary h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.answers-review {
+    margin-top: 30px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.review-item {
+    background-color: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.review-item.correct {
+    border-right: 5px solid var(--success-color);
+}
+
+.review-item.wrong {
+    border-right: 5px solid var(--error-color);
+}
+
+.review-question {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.review-answer {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.text-success {
+    color: var(--success-color);
+}
+
+.text-danger {
+    color: var(--error-color);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .app-title {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .user-details-summary h3 {
+        font-size: 1.8rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn-block-mobile {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Registration Section -->
+        <section id="registration-section" class="card fade-in">
+            <div class="logo-container">
+                <img src="logo faizyab al quran.png" alt="Faizyab Al Quran Logo" class="main-logo">
+            </div>
+            <h1 class="app-title">Faizyab Al Quran Quiz</h1>
+            <p class="app-subtitle">Test your Islamic Knowledge</p>
+
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="user-name">Name <span class="required">*</span></label>
+                    <input type="text" id="user-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="father-name">Father's Name <span class="required">*</span></label>
+                    <input type="text" id="father-name" required placeholder="Enter father's name">
+                </div>
+                <div class="form-group">
+                    <label for="institute">Institute Name<span class="required">*</span></label>
+                    <input type="text" id="institute" placeholder="Faizyab Al Quran">
+                </div>
+                <div class="form-group">
+                    <label for="city">City / Country <span class="required">*</span></label>
+                    <input type="text" id="city" required placeholder="Enter your city">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Start Quiz</button>
+            </form>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="card hidden">
+            <div class="quiz-header">
+                <div class="timer-container">
+                    <i class="fas fa-clock"></i> <span id="time-left">30:00</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label">Question <span id="current-q-num">1</span> / <span
+                            id="total-q-num">30</span></div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="question-container" class="question-container">
+                <!-- Question will be injected here -->
+            </div>
+
+            <div class="quiz-controls">
+                <button id="next-btn" class="btn-primary" disabled>Next Question <i
+                        class="fas fa-arrow-right"></i></button>
+                <button id="submit-btn" class="btn-success hidden">Submit Quiz <i class="fas fa-check"></i></button>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="card hidden">
+            <div class="logo-container">
+                <img src="logo faizyab al quran.png" alt="Faizyab Al Quran Logo" class="main-logo">
+            </div>
+            <h2 class="result-title">Quiz Result</h2>
+
+            <div class="score-card">
+                <div class="score-circle">
+                    <span id="score-percentage">0%</span>
+                </div>
+                <div class="score-details">
+                    <p>Score Obtained: <span id="score-obtained">0</span> / <span id="score-total">0</span></p>
+                    <p id="result-message">Mashallah!</p>
+                </div>
+            </div>
+
+            <div class="user-details-summary">
+                <h3>Candidate Details</h3>
+                <p><strong>Name:</strong> <span id="summary-name"></span></p>
+                <p><strong>Father's Name:</strong> <span id="summary-father"></span></p>
+                <p><strong>Institute Name:</strong> <span id="summary-institute"></span></p>
+                <p><strong>City:</strong> <span id="summary-city"></span></p>
+            </div>
+
+            <div class="actions">
+                <button id="restart-btn" class="btn-secondary">Try Again</button>
+                <button id="view-answers-btn" class="btn-primary">View Detailed Answers</button>
+            </div>
+
+            <div id="answers-review" class="answers-review hidden">
+                <h3>Detailed Answers</h3>
+                <div id="answers-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Quiz Data
+const quizQuestions = [
+    {
+        question: "Usool-e-Deen kitne hain?",
+        options: ["3", "4", "5", "6"],
+        correctAnswer: 2,
+        explanation: "Usool-e-Deen 5 hain: Tauheed, Adl, Nabuwat, Imamat, Qayamat."
+    },
+    {
+        question: "Furoo-e-Deen kitne hain?",
+        options: ["7", "9", "10", "12"],
+        correctAnswer: 2,
+        explanation: "Furoo-e-Deen 10 hain: Namaz, Roza, Hajj, Zakat, Khums, Jihad, Amr-bil-Maroof, Nahi-anil-Munkar, Tawalla, Tabarra."
+    },
+    {
+        question: "Namaz ki kitni rakaat wajib hain (Daily)?",
+        options: ["10", "13", "17", "20"],
+        correctAnswer: 2,
+        explanation: "Rozana 17 rakaat wajib hain: Fajr 2, Zohr 4, Asr 4, Maghrib 3, Isha 4."
+    },
+    {
+        question: "Wudu mein sab se pehle kya dhoya jata hai (Wajib)?",
+        options: ["Paon", "Haath", "Chehra", "Kohniyan"],
+        correctAnswer: 2,
+        explanation: "Wudu mein wajibaat mein sab se pehle Chehra dhoya jata hai."
+    },
+    {
+        question: "Imam Hasan Askari (A.S) ke bete kaun hain?",
+        options: ["Imam Jafar Sadiq (A.S)", "Imam Ali Naqi (A.S)", "Imam Muhammad Taqi (A.S)", "Imam Mehdi (A.S)"],
+        correctAnswer: 3,
+        explanation: "Imam Hasan Askari (A.S) ke bete Imam Mehdi (A.S) hain jo 12th Imam hain."
+    },
+    {
+        question: "Quran mein kitni Surahs hain?",
+        options: ["110", "114", "120", "130"],
+        correctAnswer: 1,
+        explanation: "Quran Majeed mein kul 114 Surahs hain."
+    },
+    {
+        question: "Namaz-e-Fajr mein kitni rakaat hoti hain?",
+        options: ["2", "3", "4", "5"],
+        correctAnswer: 0,
+        explanation: "Namaz-e-Fajr mein 2 rakaat hoti hain."
+    },
+    {
+        question: "Ayat-ul-Kursi kis Surah mein hai?",
+        options: ["Surah Fatiha", "Surah Ikhlas", "Surah Baqarah", "Surah Naas"],
+        correctAnswer: 2,
+        explanation: "Ayat-ul-Kursi Surah Baqarah mein hai, jo Quran ki sab se bari Surah hai."
+    },
+    {
+        question: "Ahl-ul-Bayt (A.S) kitne hain (Panjtan Pak)?",
+        options: ["4", "5", "3", "10"],
+        correctAnswer: 1,
+        explanation: "Panjtan Pak 5 hain: Prophet Muhammad (PBUH), Imam Ali (A.S), Bibi Fatima (S.A), Imam Hasan (A.S), Imam Hussain (A.S)."
+    },
+    {
+        question: "Islamic saal ka pehla mahina kaunsa hai?",
+        options: ["Safar", "Zil-Hajj", "Muharram", "Shaban"],
+        correctAnswer: 2,
+        explanation: "Islamic saal ka pehla mahina Muharram hai."
+    },
+    {
+        question: "Quran ki sab se bari Surah kaunsi hai?",
+        options: ["Surah Yaseen", "Surah Nisa", "Surah Aal-e-Imran", "Surah Baqarah"],
+        correctAnswer: 3,
+        explanation: "Quran ki sab se bari Surah 'Surah Baqarah' hai."
+    },
+    {
+        question: "Wudu mein Masah kahan kiya jata hai?",
+        options: ["Haath par", "Sar aur Paon par", "Kandhay par", "Kamar par"],
+        correctAnswer: 1,
+        explanation: "Wudu mein Masah Sar (Head) aur Paon (Feet) par kiya jata hai."
+    },
+    {
+        question: "Imam Jafar Sadiq (A.S) kaunse number wale Imam hain?",
+        options: ["4th", "5th", "6th", "7th"],
+        correctAnswer: 2,
+        explanation: "Imam Jafar Sadiq (A.S) 6th Imam hain."
+    },
+    {
+        question: "Jibrael (A.S) kaunse farishtay hain?",
+        options: ["Wahi lane wale", "Maut ke farishtay", "Jannat ke darogha", "Barish ke farishtay"],
+        correctAnswer: 0,
+        explanation: "Jibrael (A.S) Wahi lane wale farishtay hain."
+    },
+    {
+        question: "Namaz-e-Zohr ki kitni rakaat hain?",
+        options: ["2", "3", "4", "5"],
+        correctAnswer: 2,
+        explanation: "Namaz-e-Zohr ki 4 rakaat hain."
+    },
+    {
+        question: "Hajj kis Islamic mahine mein hota hai?",
+        options: ["Rajab", "Zil-Hajj", "Shawwal", "Ramzan"],
+        correctAnswer: 1,
+        explanation: "Hajj Zil-Hajj ke mahine mein hota hai."
+    },
+    {
+        question: "8th Imam kaun hain?",
+        options: ["Imam Ali (A.S)", "Imam Reza (A.S)", "Imam Hussain (A.S)", "Imam Zain-ul-Abideen (A.S)"],
+        correctAnswer: 1,
+        explanation: "8th Imam, Imam Ali Reza (A.S) hain."
+    },
+    {
+        question: "Surah Kausar mein kitni ayaat hain?",
+        options: ["1", "2", "3", "4"],
+        correctAnswer: 2,
+        explanation: "Surah Kausar mein 3 ayaat hain."
+    },
+    {
+        question: "Imam Zamana (A.S) ke walid ka naam kya tha?",
+        options: ["Imam Muhammad Taqi (A.S)", "Imam Ali Naqi (A.S)", "Imam Hasan Askari (A.S)", "Imam Jafar Sadiq (A.S)"],
+        correctAnswer: 2,
+        explanation: "Imam Zamana (A.S) ke walid ka naam Imam Hasan Askari (A.S) tha."
+    },
+    {
+        question: "Qayamat ke din kis farishtay ko Soor phoonkne ka hukm diya jayega?",
+        options: ["Jibrael (A.S)", "Mikael (A.S)", "Israfeel (A.S)", "Izraeel (A.S)"],
+        correctAnswer: 2,
+        explanation: "Qayamat ke din Israfeel (A.S) ko Soor phoonkne ka hukm diya jayega."
+    },
+    {
+        question: "Hamare 2nd Imam kaun hain?",
+        options: ["Imam Hussain (A.S)", "Imam Hasan (A.S)", "Imam Baqir (A.S)", "Imam Jafar Sadiq (A.S)"],
+        correctAnswer: 1,
+        explanation: "Hamare 2nd Imam, Imam Hasan (A.S) hain."
+    },
+    {
+        question: "Quran kis mahine mein nazil hua?",
+        options: ["Rajab", "Shawwal", "Ramzan", "Muharram"],
+        correctAnswer: 2,
+        explanation: "Quran Ramzan ke mahine mein nazil hua."
+    },
+    {
+        question: "Surah Fatiha mein kitni ayaat hain?",
+        options: ["5", "6", "7", "8"],
+        correctAnswer: 2,
+        explanation: "Surah Fatiha mein 7 ayaat hain."
+    },
+    {
+        question: "Hajj Furoo-e-Deen mein kaunse number par aata hai?",
+        options: ["7", "5", "3", "9"],
+        correctAnswer: 2,
+        explanation: "Hajj Furoo-e-Deen mein 3rd number par aata hai."
+    },
+    {
+        question: "Namaz-e-Maghrib ki kitni rakaat hain?",
+        options: ["3", "2", "1", "4"],
+        correctAnswer: 0,
+        explanation: "Namaz-e-Maghrib ki 3 rakaat hain."
+    },
+    {
+        question: "4th Imam kaun hain?",
+        options: ["Imam Hussain (A.S)", "Imam Ali (A.S)", "Imam Zain-ul-Abideen (A.S)", "Imam Hasan Askari (A.S)"],
+        correctAnswer: 2,
+        explanation: "4th Imam, Imam Zain-ul-Abideen (A.S) hain."
+    },
+    {
+        question: "Farishtay kis cheez se bane hain?",
+        options: ["Mitti", "Noor", "Aag", "Paani"],
+        correctAnswer: 1,
+        explanation: "Farishtay Noor se bane hain."
+    },
+    {
+        question: "Imam Mehdi (A.S) kab zahir honge?",
+        options: ["Jab Allah chahega", "2025", "2050", "2100"],
+        correctAnswer: 0,
+        explanation: "Imam Mehdi (A.S) ka zahoor Allah ki marzi par hai."
+    },
+    {
+        question: "Wudu ke baghair kaunsi ibadat nahi ki ja sakti?",
+        options: ["Roza", "Zakat", "Namaz", "Hajj"],
+        correctAnswer: 2,
+        explanation: "Wudu ke baghair Namaz nahi parhi ja sakti."
+    },
+    {
+        question: "Quran ki kis Surah mein Bismillah nahi hai?",
+        options: ["Surah Tauba", "Surah Yaseen", "Surah Rehman", "Surah Ikhlas"],
+        correctAnswer: 0,
+        explanation: "Surah Tauba mein Bismillah nahi hai."
+    },
+    {
+        question: "Tauheed ka matlab kya hai?",
+        options: ["Allah ki Wahdaniyat", "Rasool ka Maqam", "Imam ka Maqam", "Namaz ka Tareeqa"],
+        correctAnswer: 0,
+        explanation: "Tauheed ka matlab Allah ko aik manna hai."
+    },
+    {
+        question: "Nabuwat ka kya matlab hai?",
+        options: ["Farishton ka Maqam", "Allah ke Paighambar bhejna", "Imam ka Rutba", "Wahi ka Kaam"],
+        correctAnswer: 1,
+        explanation: "Nabuwat ka matlab Allah ki taraf se hidayat ke liye Paighambar bhejna hai."
+    },
+    {
+        question: "Qayamat ka kya matlab hai?",
+        options: ["Aakhri din ka aana", "Namaz ka waqt", "Roza ka waqt", "Azan ka waqt"],
+        correctAnswer: 0,
+        explanation: "Qayamat ka matlab Aakhri din (Day of Judgment) hai."
+    },
+    {
+        question: "Furoo-e-Deen ka pehla rukn kya hai?",
+        options: ["Namaz", "Roza", "Hajj", "Khums"],
+        correctAnswer: 0,
+        explanation: "Furoo-e-Deen ka pehla rukn Namaz hai."
+    },
+    {
+        question: "Roza kitne mahine rakha jata hai?",
+        options: ["Safar", "Ramzan", "Rajab", "Muharram"],
+        correctAnswer: 1,
+        explanation: "Roza Ramzan ke mahine mein rakha jata hai."
+    },
+    {
+        question: "Amr-bil-Maroof ka kya matlab hai?",
+        options: ["Burai ka hukm dena", "Bhalai ka hukm dena", "Namaz ka waqt batana", "Imam ka zikr"],
+        correctAnswer: 1,
+        explanation: "Amr-bil-Maroof ka matlab Bhalai (Neki) ka hukm dena hai."
+    },
+    {
+        question: "Nahi-anil-Munkar ka matlab kya hai?",
+        options: ["Achai ka kaam", "Burai se rokna", "Dua parhna", "Quran ki tilawat"],
+        correctAnswer: 1,
+        explanation: "Nahi-anil-Munkar ka matlab Burai se rokna hai."
+    },
+    {
+        question: "Jihad ka asal matlab kya hai?",
+        options: ["Sirf jang karna", "Allah ki rah mein koshish karna", "Farishton ka kaam", "Zakat dena"],
+        correctAnswer: 1,
+        explanation: "Jihad ka matlab Allah ki rah mein koshish karna hai."
+    },
+    {
+        question: "Pehle (1st) Imam kaun hain?",
+        options: ["Imam Ali (A.S)", "Imam Hasan (A.S)", "Imam Hussain (A.S)", "Imam Mehdi (A.S)"],
+        correctAnswer: 0,
+        explanation: "Pehle Imam, Imam Ali (A.S) hain."
+    },
+    {
+        question: "3rd Imam ka naam batayein?",
+        options: ["Imam Mehdi (A.S)", "Imam Musa Kazim (A.S)", "Imam Hussain (A.S)", "Imam Hasan Askari (A.S)"],
+        correctAnswer: 2,
+        explanation: "3rd Imam, Imam Hussain (A.S) hain."
+    },
+    {
+        question: "Aakhri (Last) Imam kaun hain?",
+        options: ["Imam Hasan (A.S)", "Imam Hussain (A.S)", "Imam Musa Kazim (A.S)", "Imam Mehdi (A.S)"],
+        correctAnswer: 3,
+        explanation: "Aakhri Imam, Imam Mehdi (A.S) hain."
+    },
+    {
+        question: "Wudu ke doran kaunsi Surah parhte hain (Mustahab)?",
+        options: ["Surah Qadr", "Surah Ikhlas", "Surah Fatiha", "Surah Baqarah"],
+        correctAnswer: 0,
+        explanation: "Wudu ke doran Surah Qadr parhna mustahab hai."
+    },
+    {
+        question: "Namaz mein kaunsi Surah har rakat mein parhna zaroori hai?",
+        options: ["Surah Fatiha", "Surah Yaseen", "Surah Rehman", "Surah Baqarah"],
+        correctAnswer: 0,
+        explanation: "Namaz ki pehli 2 rakaat mein Surah Fatiha parhna wajib hai."
+    },
+    {
+        question: "Azan aur Aqamat ka farq kya hai?",
+        options: ["Aqamat mein 2 dafa Takbeer hoti hai", "Aqamat mein 'Qad Qamatis Salah' kaha jata hai", "both A and B"],
+        correctAnswer: 3,
+        explanation: "Aqamat mein 2 dafa Takbeer hoti hai or Aqamat mein 'Qad Qamatis Salah' kaha jata hai."
+    },
+    {
+        question: "Azan mein kitni martaba Allahu Akbar kaha jata hai?",
+        options: ["2", "4", "6", "8"],
+        correctAnswer: 1,
+        explanation: "Azan mein shuru mein 4 martaba Allahu Akbar kaha jata hai."
+    },
+    {
+        question: "Ramzan ka sab se bara amal kya hai?",
+        options: ["Hajj", "Zakat", "Roza", "Khums"],
+        correctAnswer: 2,
+        explanation: "Ramzan ka sab se bara amal Roza hai."
+    },
+    {
+        question: "Maut ka farishta kaun hai?",
+        options: ["Jibrael", "Mikael", "Izraeel", "Israfeel"],
+        correctAnswer: 2,
+        explanation: "Maut ka farishta Izraeel (A.S) hai."
+    },
+    {
+        question: "Wahi ka farishta kaun hai?",
+        options: ["Jibrael", "Izraeel", "Israfeel", "Mikael"],
+        correctAnswer: 0,
+        explanation: "Wahi ka farishta Jibrael (A.S) hai."
+    },
+    {
+        question: "Quran ka sab se chhota Surah kaunsa hai?",
+        options: ["Surah Kausar", "Surah Naas", "Surah Asr", "Surah Ikhlas"],
+        correctAnswer: 0,
+        explanation: "Quran ka sab se chhota Surah, Surah Kausar hai."
+    },
+    {
+        question: "Dua-e-Imam Zamana (A.S) ka aakhri jumla kya hai?",
+        options: ["Al-Ajal, Al-Ajal, Ya Maula", "SubhanAllah", "Ya Allah Madad", "Astaghfirullah"],
+        correctAnswer: 0,
+        explanation: "Dua ke aakhir mein 'Al-Ajal, Al-Ajal, Ya Maula' kaha jata hai."
+    },
+    {
+        question: "Namaz ke aakhir mein kya parhte hain?",
+        options: ["Salam", "Takbeer", "Tashahhud", "Dua-e-Qunoot"],
+        correctAnswer: 0,
+        explanation: "Namaz ke aakhir mein Salam parha jata hai."
+    },
+    {
+        question: "Khums kin cheezon par wajib hai?",
+        options: ["Sirf Sonay par", "Har qisam ke munafe par (bachat)", "Sirf Zameen par", "Janwaron par"],
+        correctAnswer: 1,
+        explanation: "Khums saalana bachat (savings) par wajib hota hai."
+    },
+    {
+        question: "Zakat kin cheezon par wajib hai?",
+        options: ["9 cheezon par", "Har cheez par", "Sirf paison par", "Ghar par"],
+        correctAnswer: 0,
+        explanation: "Zakat 9 cheezon par wajib hai: Gandum, Jau, Khajoor, Kishmish, Sona, Chandi, Oont, Gaaye, Bher."
+    },
+    {
+        question: "Tawalla ka kya matlab hai?",
+        options: ["Allah ke doston se dosti", "Dushmanon se dosti", "Namaz parhna", "Hajj karna"],
+        correctAnswer: 0,
+        explanation: "Tawalla ka matlab Allah aur uske Masoomeen (A.S) se mohabbat aur dosti rakhna hai."
+    },
+    {
+        question: "Tabarra ka kya matlab hai?",
+        options: ["Allah ke dushmanon se bezari", "Doston se dosti", "Roza rakhna", "Zakat dena"],
+        correctAnswer: 0,
+        explanation: "Tabarra ka matlab Allah ke dushmanon se nafrat aur bezari ka izhar karna hai."
+    },
+    {
+        question: "Namaz mein kitni martaba Ruku kiya jata hai (har rakaat mein)?",
+        options: ["1", "2", "3", "4"],
+        correctAnswer: 0,
+        explanation: "Har rakaat mein 1 martaba Ruku kiya jata hai."
+    },
+    {
+        question: "Namaz mein kitni martaba Sajda kiya jata hai (har rakaat mein)?",
+        options: ["1", "2", "3", "4"],
+        correctAnswer: 1,
+        explanation: "Har rakaat mein 2 martaba Sajda kiya jata hai."
+    },
+    {
+        question: "Kalma Tayyaba mein kya kaha jata hai?",
+        options: ["La ilaha illallah", "Alhamdulillah", "SubhanAllah", "Allahu Akbar"],
+        correctAnswer: 0,
+        explanation: "Kalma Tayyaba: La ilaha illallah Muhammadur Rasulullah."
+    },
+    {
+        question: "Quran kis zubaan mein nazil hua?",
+        options: ["Urdu", "Farsi", "Arabi", "English"],
+        correctAnswer: 2,
+        explanation: "Quran Arabi zubaan mein nazil hua."
+    },
+    {
+        question: "Namaz-e-Isha ki kitni rakaat hain?",
+        options: ["2", "3", "4", "5"],
+        correctAnswer: 2,
+        explanation: "Namaz-e-Isha ki 4 rakaat hain."
+    }
+];
+
+// State Variables
+let currentQuestionIndex = 0;
+let score = 0;
+let userAnswers = [];
+let timerInterval;
+let timeLeft = 1800; // 30 minutes in seconds
+let userInfo = {};
+
+// DOM Elements
+const registrationSection = document.getElementById('registration-section');
+const quizSection = document.getElementById('quiz-section');
+const resultSection = document.getElementById('result-section');
+const registrationForm = document.getElementById('registration-form');
+const questionContainer = document.getElementById('question-container');
+const nextBtn = document.getElementById('next-btn');
+const submitBtn = document.getElementById('submit-btn');
+const progressBar = document.getElementById('progress-bar');
+const currentQNum = document.getElementById('current-q-num');
+const totalQNum = document.getElementById('total-q-num');
+const timerDisplay = document.getElementById('time-left');
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    totalQNum.textContent = quizQuestions.length;
+});
+
+// Registration Handler
+registrationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    userInfo = {
+        name: document.getElementById('user-name').value,
+        fatherName: document.getElementById('father-name').value,
+        city: document.getElementById('city').value,
+        institute: document.getElementById('institute').value
+    };
+
+    startQuiz();
+});
+
+// Quiz Logic
+function startQuiz() {
+    registrationSection.classList.add('hidden');
+    quizSection.classList.remove('hidden');
+    quizSection.classList.add('fade-in');
+
+    renderQuestion();
+    startTimer();
+}
+
+function renderQuestion() {
+    const question = quizQuestions[currentQuestionIndex];
+    currentQNum.textContent = currentQuestionIndex + 1;
+
+    // Update Progress Bar
+    const progress = ((currentQuestionIndex) / quizQuestions.length) * 100;
+    progressBar.style.width = `${progress}%`;
+
+    const html = `
+        <div class="question-text fade-in">${currentQuestionIndex + 1}. ${question.question}</div>
+        <div class="options-container fade-in">
+            ${question.options.map((option, index) => `
+                <label class="option-item">
+                    <input type="radio" name="answer" value="${index}" class="option-radio">
+                    <span>${option}</span>
+                </label>
+            `).join('')}
+        </div>
+    `;
+
+    questionContainer.innerHTML = html;
+
+    // Add event listeners to options
+    const options = document.querySelectorAll('input[name="answer"]');
+    options.forEach(opt => {
+        opt.addEventListener('change', () => {
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            opt.parentElement.classList.add('selected');
+            nextBtn.disabled = false;
+        });
+    });
+
+    // Button State
+    if (currentQuestionIndex === quizQuestions.length - 1) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+    } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+    }
+
+    nextBtn.disabled = true;
+}
+
+nextBtn.addEventListener('click', () => {
+    saveAnswer();
+    currentQuestionIndex++;
+    renderQuestion();
+});
+
+submitBtn.addEventListener('click', () => {
+    saveAnswer();
+    finishQuiz();
+});
+
+function saveAnswer() {
+    const selectedOption = document.querySelector('input[name="answer"]:checked');
+    if (selectedOption) {
+        userAnswers[currentQuestionIndex] = parseInt(selectedOption.value);
+    } else {
+        userAnswers[currentQuestionIndex] = null; // Skipped or timed out
+    }
+}
+
+// Timer Logic
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz();
+        }
+    }, 1000);
+}
+
+// Results Logic
+function finishQuiz() {
+    clearInterval(timerInterval);
+    calculateScore();
+
+    quizSection.classList.add('hidden');
+    resultSection.classList.remove('hidden');
+    resultSection.classList.add('fade-in');
+
+    displayResults();
+}
+
+function calculateScore() {
+    score = 0;
+    userAnswers.forEach((answer, index) => {
+        if (answer === quizQuestions[index].correctAnswer) {
+            score++;
+        }
+    });
+}
+
+function displayResults() {
+    // Update Score UI
+    const percentage = Math.round((score / quizQuestions.length) * 100);
+    document.getElementById('score-percentage').textContent = `${percentage}%`;
+    document.getElementById('score-obtained').textContent = score;
+    document.getElementById('score-total').textContent = quizQuestions.length;
+
+    // Update User Info
+    document.getElementById('summary-name').textContent = userInfo.name;
+    document.getElementById('summary-father').textContent = userInfo.fatherName;
+    document.getElementById('summary-institute').textContent = userInfo.institute;
+    document.getElementById('summary-city').textContent = userInfo.city;
+
+    // Message
+    const msgElement = document.getElementById('result-message');
+    if (percentage >= 80) msgElement.textContent = "Mashallah! Excellent Performance.";
+    else if (percentage >= 50) msgElement.textContent = "Good Effort! Keep learning.";
+    else msgElement.textContent = "You need more study. Keep trying!";
+
+    // Generate Answer Review
+    const answersList = document.getElementById('answers-list');
+    answersList.innerHTML = quizQuestions.map((q, i) => {
+        const userAnswerIndex = userAnswers[i];
+        const isCorrect = userAnswerIndex === q.correctAnswer;
+        const userAnswerText = userAnswerIndex !== undefined && userAnswerIndex !== null ? q.options[userAnswerIndex] : "No Answer";
+        const correctAnswerText = q.options[q.correctAnswer];
+
+        return `
+            <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+                <div class="review-question">${i + 1}. ${q.question}</div>
+                <div class="review-answer"><strong>Your Answer:</strong> <span class="${isCorrect ? 'text-success' : 'text-danger'}">${userAnswerText}</span></div>
+                ${!isCorrect ? `<div class="review-answer"><strong>Correct Answer:</strong> <span class="text-success">${correctAnswerText}</span></div>` : ''}
+                <div class="review-answer" style="margin-top:5px; font-size:0.9rem; color:#666;"><em>Explanation: ${q.explanation}</em></div>
+            </div>
+        `;
+    }).join('');
+}
+
+// Restart
+document.getElementById('restart-btn').addEventListener('click', () => {
+    location.reload();
+});
+
+// View Answers Toggle
+document.getElementById('view-answers-btn').addEventListener('click', () => {
+    const reviewSection = document.getElementById('answers-review');
+    reviewSection.classList.toggle('hidden');
+    const btn = document.getElementById('view-answers-btn');
+    btn.textContent = reviewSection.classList.contains('hidden') ? 'View Answers' : 'Hide Answers';
+});
+
+
+
+    </script>
+</body>
+
+</html>
